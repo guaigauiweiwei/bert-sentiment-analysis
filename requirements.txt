@@ -1,0 +1,42 @@
+# ============================================================
+# 基于BERT的中文文本情感分析系统 requirements.txt
+# 已验证环境: Python 3.11 + Windows (D:\envs\dir\bert)
+# 安装: pip install -r requirements.txt
+# ============================================================
+# 说明:
+#   1. 项目内置 pytorch_pretrained(BERT 基础库的本地副本),
+#      位于 project/model/BERT/bert-weibo-emotional-analysis/pytorch_pretrained/,
+#      无需通过 pip 安装。
+#   2. 版本号均取自已验证环境 pip freeze 的实际安装版本。
+# ============================================================
+
+# ---------- 深度学习框架 ----------
+# CPU 版(默认;训练/推理均可,速度较慢):
+torch==2.6.0
+torchvision==0.21.0
+
+# GPU 版(CUDA 12.4,已验证环境使用的版本;如机器有 NVIDIA 显卡建议改用):
+# pip install torch==2.6.0+cu124 torchvision==0.21.0+cu124 --index-url https://download.pytorch.org/whl/cu124
+
+# ---------- 科学计算与数据处理 ----------
+numpy==2.4.3
+pandas==3.0.2
+scipy==1.17.1
+
+# ---------- 机器学习(SVM 基线模型 / 评估指标) ----------
+scikit-learn==1.8.0
+joblib==1.5.3
+
+# ---------- 可视化(model/visualize_results.py、paper_visualizations.py 需要) ----------
+# 注意: 已验证的 bert 环境尚未安装本包,运行绘图脚本前需执行安装
+matplotlib>=3.10
+
+# ---------- 工具库 ----------
+tqdm==4.67.3
+requests==2.33.1
+
+# ---------- 可选依赖 ----------
+# 仅当通过 pytorch_pretrained 的 file_utils 从 AWS S3 下载预训练权重时需要;
+# 项目已使用本地 Bert-EmotionalAnalysis 权重目录,一般无需安装:
+# boto3==1.42.94
+# botocore==1.42.94

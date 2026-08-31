@@ -1,0 +1,49 @@
+{
+  "variant_id": "04_mlp_dropout",
+  "variant_name": "BERT + max_len=64 + MLP classifier + single dropout",
+  "dataset": "chnsenticorp",
+  "checkpoint": "D:\\biyesheji\\project\\xiaorongshiyan\\results\\04_mlp_dropout\\04_mlp_dropout_chnsenticorp.pt",
+  "train_time_seconds": 7005.287664413452,
+  "best_dev_f1": 0.9119496855345912,
+  "config": {
+    "dataset": "chnsenticorp",
+    "epochs": 3,
+    "batch_size": 32,
+    "learning_rate": 2e-05,
+    "warmup": 0.05,
+    "weight_decay": 0.01,
+    "hidden_size": 768,
+    "classifier_hidden": 256,
+    "dropout": 0.3,
+    "seed": 1,
+    "variant_id": "04_mlp_dropout",
+    "variant_name": "BERT + max_len=64 + MLP classifier + single dropout",
+    "pad_size": 64,
+    "head_type": "mlp_single_dropout"
+  },
+  "metrics": {
+    "accuracy": 0.9348894348894349,
+    "precision": 0.9596602972399151,
+    "recall": 0.9300411522633745,
+    "f1": 0.9446185997910136,
+    "macro_precision": 0.9302674664042141,
+    "macro_recall": 0.9360571614975408,
+    "macro_f1": 0.9328160063038525,
+    "weighted_precision": 0.9359727087531586,
+    "weighted_recall": 0.9348894348894349,
+    "weighted_f1": 0.9351069273984121
+  },
+  "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.9009    0.9421    0.9210       328\n    Positive     0.9597    0.9300    0.9446       486\n\n    accuracy                         0.9349       814\n   macro avg     0.9303    0.9361    0.9328       814\nweighted avg     0.9360    0.9349    0.9351       814\n",
+  "confusion_matrix": [
+    [
+      309,
+      19
+    ],
+    [
+      34,
+      452
+    ]
+  ],
+  "loss": 0.19453961960971355,
+  "saved_at": "2026-05-02 02:52:11"
+}

@@ -1,0 +1,45 @@
+{
+  "checkpoint": "D:\\biyesheji\\project\\model\\results\\checkpoints\\BiLSTM\\bilstm.pt",
+  "train_time_seconds": 1757.5120902061462,
+  "config": {
+    "vocab_size": 8000,
+    "min_freq": 1,
+    "max_len": 128,
+    "batch_size": 128,
+    "epochs": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 1e-05,
+    "max_grad_norm": 5.0,
+    "embedding_dim": 128,
+    "hidden_size": 128,
+    "num_layers": 2,
+    "dropout": 0.5
+  },
+  "metrics": {
+    "accuracy": 0.9825855357508707,
+    "precision": 0.9833748960931006,
+    "recall": 0.9813355454168395,
+    "f1": 0.9823541623417065,
+    "macro_precision": 0.9825965389556413,
+    "macro_recall": 0.982570606716517,
+    "macro_f1": 0.9825825412315206,
+    "weighted_precision": 0.9825871304182288,
+    "weighted_recall": 0.9825855357508707,
+    "weighted_f1": 0.9825853018040466
+  },
+  "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.9818    0.9838    0.9828      4940\n    Positive     0.9834    0.9813    0.9824      4822\n\n    accuracy                         0.9826      9762\n   macro avg     0.9826    0.9826    0.9826      9762\nweighted avg     0.9826    0.9826    0.9826      9762\n",
+  "confusion_matrix": [
+    [
+      4860,
+      80
+    ],
+    [
+      90,
+      4732
+    ]
+  ],
+  "loss": 0.05062760421159593,
+  "model": "BiLSTM",
+  "dataset": "weibo",
+  "saved_at": "2026-04-29 22:10:12"
+}

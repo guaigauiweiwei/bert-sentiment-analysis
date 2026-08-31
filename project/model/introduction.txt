@@ -1,0 +1,179 @@
+基于BERT的中文文本情感分析系统实验结构说明
+==================================================
+
+一、总体说明
+--------------------------------------------------
+本目录用于完成毕业设计中的模型实验部分，实验主题为：
+“基于BERT的中文文本情感分析系统设计与实现”。
+
+当前实验结构包含五类模型：
+1. SVM：传统机器学习基线模型。
+2. CNN：深度学习文本分类基线模型。
+3. BiLSTM：深度学习序列建模基线模型。
+4. BERT：原生BERT模型，保留已有参数设置。
+5. ImprovedBert：改进BERT模型，用于与原生BERT做对比和消融实验。
+
+所有模型默认使用 project/data/unified_dataset/weibo 作为主要训练、验证、测试数据。
+实验结果统一保存为 JSON 文件，便于后续论文制表、画图和横向比较。
+
+
+二、目录结构
+--------------------------------------------------
+project/model/
+  introduction.txt
+    当前说明文档，解释每个目录和文件的作用。
+
+  run_all_experiments.py
+    总实验入口。按顺序运行 BERT、ImprovedBert、BiLSTM、CNN、SVM 五个模型。
+    适合最终批量实验时使用。
+
+  visualize_results.py
+    可视化程序。读取 results 目录中的 JSON 文件，生成指标对比图和汇总 CSV。
+
+  common/
+    共享工具目录，避免每个模型重复写数据读取、指标计算、结果保存代码。
+
+  results/
+    实验结果目录。
+    *_weibo_result.json 保存各模型在 weibo 测试集上的实验结果。
+    checkpoints/ 保存 SVM、CNN、BiLSTM、ImprovedBert 等模型权重或模型文件。
+    figures/ 保存可视化图片。
+
+  BERT/
+    原生BERT模型目录。保留原来的 bert-weibo-emotional-analysis 工程。
+
+  ImprovedBert/
+    改进BERT模型目录。
+
+  BiLSTM/
+    BiLSTM模型目录。
+
+  CNN/
+    CNN模型目录。
+
+  SVM/
+    SVM模型目录。
+
+
+三、common目录文件说明
+--------------------------------------------------
+common/paths.py
+  统一管理项目路径、数据集路径、结果路径、checkpoint路径。
+
+common/data_utils.py
+  提供通用数据读取函数 read_tsv，以及 CNN/BiLSTM 使用的字符级词表和 Dataset。
+
+common/metrics_utils.py
+  统一计算 Accuracy、Precision、Recall、F1、Macro-F1、Weighted-F1 等指标。
+
+common/result_utils.py
+  统一保存和读取 JSON 实验结果。
+
+common/torch_text_runner.py
+  CNN 和 BiLSTM 共用的训练、验证、测试流程。
+
+
+四、各模型文件说明
+--------------------------------------------------
+BERT/bert-weibo-emotional-analysis/main.py
+  原生BERT训练入口。训练完成后会使用最佳checkpoint在weibo测试集上测试，并保存JSON结果。
+
+BERT/bert-weibo-emotional-analysis/test.py
+  原生BERT独立测试脚本。
+  默认测试 weibo/test.txt 和 chnsenticorp/test.txt。
+  该脚本用于个人评估，不影响主实验设计。
+
+BERT/bert-weibo-emotional-analysis/config.py
+  原生BERT配置文件。当前保留原模型主要参数，并要求使用GPU。
+
+ImprovedBert/improvedbert.py
+  改进BERT模型训练和测试脚本。
+  改进点包括更长输入长度、较小batch size、额外Dropout和非线性分类头。
+
+ImprovedBert/test_improvedbert.py
+  ImprovedBert独立测试脚本，可单独指定checkpoint和测试集。
+
+BiLSTM/bilstm.py
+  BiLSTM模型训练和测试脚本。
+
+BiLSTM/test_bilstm.py
+  BiLSTM独立测试脚本。
+
+CNN/cnn.py
+  TextCNN模型训练和测试脚本。
+
+CNN/test_cnn.py
+  CNN独立测试脚本。
+
+SVM/svm.py
+  SVM模型训练和测试脚本。
+  使用字符级TF-IDF特征和LinearSVC分类器。
+
+SVM/test_svm.py
+  SVM独立测试脚本。
+
+
+五、推荐运行方式
+--------------------------------------------------
+1. 单独训练某个模型：
+   cd d:/biyesheji/project/model/SVM
+   python svm.py
+
+   cd d:/biyesheji/project/model/CNN
+   python cnn.py
+
+   cd d:/biyesheji/project/model/BiLSTM
+   python bilstm.py
+
+   cd d:/biyesheji/project/model/ImprovedBert
+   python improvedbert.py
+
+   cd d:/biyesheji/project/model/BERT/bert-weibo-emotional-analysis
+   python main.py
+
+2. 一次性运行全部模型：
+   cd d:/biyesheji/project/model
+   python run_all_experiments.py
+
+3. 单独测试某个模型：
+   python test_svm.py
+   python test_cnn.py
+   python test_bilstm.py
+   python test_improvedbert.py
+   python test.py
+
+4. 生成可视化图表：
+   cd d:/biyesheji/project/model
+   python visualize_results.py
+
+
+六、实验结果文件
+--------------------------------------------------
+每个模型都会生成一个JSON结果文件，例如：
+results/BERT_weibo_result.json
+results/ImprovedBert_weibo_result.json
+results/BiLSTM_weibo_result.json
+results/CNN_weibo_result.json
+results/SVM_weibo_result.json
+
+JSON文件中包含：
+1. 模型名称
+2. 数据集名称
+3. checkpoint路径
+4. loss
+5. accuracy
+6. precision
+7. recall
+8. f1
+9. macro_f1
+10. weighted_f1
+11. classification_report
+12. confusion_matrix
+
+
+七、GPU说明
+--------------------------------------------------
+BERT、ImprovedBert、CNN、BiLSTM均要求使用GPU。
+如果PyTorch无法检测到CUDA，会主动报错，避免误用CPU跑实验导致时间过长或实验条件不一致。
+
+SVM属于传统机器学习模型，默认使用CPU运行。

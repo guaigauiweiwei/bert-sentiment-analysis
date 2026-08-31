@@ -1,0 +1,49 @@
+{
+  "variant_id": "05_improved_full",
+  "variant_name": "ImprovedBert full: max_len=64 + double-dropout MLP classifier",
+  "dataset": "chnsenticorp",
+  "checkpoint": "D:\\biyesheji\\project\\xiaorongshiyan\\results\\05_improved_full\\05_improved_full_chnsenticorp.pt",
+  "train_time_seconds": 2853.3742785453796,
+  "best_dev_f1": 0.9224318658280922,
+  "config": {
+    "dataset": "chnsenticorp",
+    "epochs": 3,
+    "batch_size": 32,
+    "learning_rate": 2e-05,
+    "warmup": 0.05,
+    "weight_decay": 0.01,
+    "hidden_size": 768,
+    "classifier_hidden": 256,
+    "dropout": 0.3,
+    "seed": 1,
+    "variant_id": "05_improved_full",
+    "variant_name": "ImprovedBert full: max_len=64 + double-dropout MLP classifier",
+    "pad_size": 64,
+    "head_type": "mlp_double_dropout"
+  },
+  "metrics": {
+    "accuracy": 0.9373464373464373,
+    "precision": 0.9657387580299786,
+    "recall": 0.9279835390946503,
+    "f1": 0.9464847848898216,
+    "macro_precision": 0.9324371023579288,
+    "macro_recall": 0.9396015256448861,
+    "macro_f1": 0.935464614667133,
+    "weighted_precision": 0.9389010600927984,
+    "weighted_recall": 0.9373464373464373,
+    "weighted_f1": 0.9376036649069177
+  },
+  "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.8991    0.9512    0.9244       328\n    Positive     0.9657    0.9280    0.9465       486\n\n    accuracy                         0.9373       814\n   macro avg     0.9324    0.9396    0.9355       814\nweighted avg     0.9389    0.9373    0.9376       814\n",
+  "confusion_matrix": [
+    [
+      312,
+      16
+    ],
+    [
+      35,
+      451
+    ]
+  ],
+  "loss": 0.19920711513035572,
+  "saved_at": "2026-05-02 03:39:58"
+}

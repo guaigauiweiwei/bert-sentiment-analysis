@@ -1,0 +1,45 @@
+{
+  "checkpoint": "D:\\biyesheji\\project\\model\\results\\checkpoints\\BiLSTM\\bilstm.pt",
+  "train_time_seconds": 193.40249109268188,
+  "config": {
+    "vocab_size": 8000,
+    "min_freq": 1,
+    "max_len": 128,
+    "batch_size": 128,
+    "epochs": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 1e-05,
+    "max_grad_norm": 5.0,
+    "embedding_dim": 128,
+    "hidden_size": 128,
+    "num_layers": 2,
+    "dropout": 0.5
+  },
+  "metrics": {
+    "accuracy": 0.8992628992628993,
+    "precision": 0.9297872340425531,
+    "recall": 0.8991769547325102,
+    "f1": 0.9142259414225942,
+    "macro_precision": 0.8936726867887184,
+    "macro_recall": 0.8992835993174746,
+    "macro_f1": 0.8961010659493923,
+    "weighted_precision": 0.9006826357642785,
+    "weighted_recall": 0.8992628992628993,
+    "weighted_f1": 0.8996191621714635
+  },
+  "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.8576    0.8994    0.8780       328\n    Positive     0.9298    0.8992    0.9142       486\n\n    accuracy                         0.8993       814\n   macro avg     0.8937    0.8993    0.8961       814\nweighted avg     0.9007    0.8993    0.8996       814\n",
+  "confusion_matrix": [
+    [
+      295,
+      33
+    ],
+    [
+      49,
+      437
+    ]
+  ],
+  "loss": 0.2454609147139958,
+  "model": "BiLSTM",
+  "dataset": "chnsenticorp",
+  "saved_at": "2026-04-27 19:20:50"
+}

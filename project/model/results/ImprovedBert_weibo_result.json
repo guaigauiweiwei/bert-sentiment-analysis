@@ -1,0 +1,41 @@
+{
+  "checkpoint": "D:\\biyesheji\\project\\model\\results\\checkpoints\\ImprovedBert\\improvedbert.pt",
+  "train_time_seconds": 111919.13796544075,
+  "config": {
+    "epochs": 4,
+    "batch_size": 64,
+    "pad_size": 64,
+    "learning_rate": 2e-05,
+    "hidden_size": 768,
+    "dropout": 0.3,
+    "classifier_hidden": 256,
+    "warmup": 0.05
+  },
+  "metrics": {
+    "accuracy": 0.9466297889776685,
+    "precision": 0.9288135593220339,
+    "recall": 0.9659892160929076,
+    "f1": 0.9470366981803395,
+    "macro_precision": 0.9471327118287018,
+    "macro_recall": 0.9468610048075874,
+    "macro_f1": 0.9466266385502708,
+    "weighted_precision": 0.9473541480093807,
+    "weighted_recall": 0.9466297889776685,
+    "weighted_f1": 0.9466216818778321
+  },
+  "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.9655    0.9277    0.9462      4940\n    Positive     0.9288    0.9660    0.9470      4822\n\n    accuracy                         0.9466      9762\n   macro avg     0.9471    0.9469    0.9466      9762\nweighted avg     0.9474    0.9466    0.9466      9762\n",
+  "confusion_matrix": [
+    [
+      4583,
+      357
+    ],
+    [
+      164,
+      4658
+    ]
+  ],
+  "loss": 0.1248314380889235,
+  "model": "ImprovedBert",
+  "dataset": "weibo",
+  "saved_at": "2026-05-01 05:17:48"
+}

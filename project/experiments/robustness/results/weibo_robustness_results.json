@@ -1,0 +1,788 @@
+{
+  "task": "weibo_robustness",
+  "created_at": "2026-05-01 05:22:40",
+  "source_test_file": "D:\\biyesheji\\project\\data\\cleaned_dataset\\weibo\\test.txt",
+  "data_summary": {
+    "source_file": "D:\\biyesheji\\project\\data\\cleaned_dataset\\weibo\\test.txt",
+    "output_dir": "D:\\biyesheji\\project\\weibo_robustness\\data"
+  },
+  "test_sets": [
+    {
+      "name": "weibo_original",
+      "file": "D:\\biyesheji\\project\\data\\cleaned_dataset\\weibo\\test.txt",
+      "description": "原始 Weibo 测试集，不做扰动，作为鲁棒性测试基准。"
+    },
+    {
+      "name": "weibo_no_emoji",
+      "file": "D:\\biyesheji\\project\\weibo_robustness\\data\\weibo_no_emoji.txt",
+      "description": "删除 emoji、颜文字和常见文本表情，检验模型对表情符号的依赖程度。"
+    },
+    {
+      "name": "weibo_normalized_punctuation",
+      "file": "D:\\biyesheji\\project\\weibo_robustness\\data\\weibo_normalized_punctuation.txt",
+      "description": "将连续重复情绪标点归一化，检验模型对重复标点强度特征的依赖程度。"
+    },
+    {
+      "name": "weibo_no_emotion_symbols",
+      "file": "D:\\biyesheji\\project\\weibo_robustness\\data\\weibo_no_emotion_symbols.txt",
+      "description": "删除表情符号并弱化显性情绪标点，检验表层情绪符号被削弱后的模型稳定性。"
+    },
+    {
+      "name": "weibo_weak_perturbation",
+      "file": "D:\\biyesheji\\project\\weibo_robustness\\data\\weibo_weak_perturbation.txt",
+      "description": "按固定随机规则删除少量非空白字符，检验轻微输入扰动下的模型稳定性。"
+    }
+  ],
+  "models": [
+    "SVM",
+    "CNN",
+    "BiLSTM",
+    "BERT",
+    "ImprovedBert"
+  ],
+  "results": {
+    "weibo_original": {
+      "SVM": {
+        "metrics": {
+          "accuracy": 0.9878098750256095,
+          "precision": 0.9863495346432265,
+          "recall": 0.9890087100788054,
+          "f1": 0.9876773325049187,
+          "macro_precision": 0.9877962408349074,
+          "macro_recall": 0.9878241930960829,
+          "macro_f1": 0.9878084645700838,
+          "weighted_precision": 0.9878137281664601,
+          "weighted_recall": 0.9878098750256095,
+          "weighted_f1": 0.9878100496534366
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.9892    0.9866    0.9879      4940\n    Positive     0.9863    0.9890    0.9877      4822\n\n    accuracy                         0.9878      9762\n   macro avg     0.9878    0.9878    0.9878      9762\nweighted avg     0.9878    0.9878    0.9878      9762\n",
+        "confusion_matrix": [
+          [
+            4874,
+            66
+          ],
+          [
+            53,
+            4769
+          ]
+        ],
+        "checkpoint": "D:\\biyesheji\\project\\model\\results\\checkpoints\\SVM\\svm.joblib",
+        "time_usage_seconds": 1.6170520782470703
+      },
+      "CNN": {
+        "metrics": {
+          "accuracy": 0.9813562794509322,
+          "precision": 0.9787453569954602,
+          "recall": 0.9836167565325591,
+          "f1": 0.9811750103434009,
+          "macro_precision": 0.9813376907027749,
+          "macro_recall": 0.9813832770517046,
+          "macro_f1": 0.981354550626246,
+          "weighted_precision": 0.9813690260210971,
+          "weighted_recall": 0.9813562794509322,
+          "weighted_f1": 0.9813567208529798
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.9839    0.9791    0.9815      4940\n    Positive     0.9787    0.9836    0.9812      4822\n\n    accuracy                         0.9814      9762\n   macro avg     0.9813    0.9814    0.9814      9762\nweighted avg     0.9814    0.9814    0.9814      9762\n",
+        "confusion_matrix": [
+          [
+            4837,
+            103
+          ],
+          [
+            79,
+            4743
+          ]
+        ],
+        "loss": 0.054590705104849556,
+        "checkpoint": "D:\\biyesheji\\project\\model\\results\\checkpoints\\CNN\\cnn.pt",
+        "time_usage_seconds": 1.49330472946167
+      },
+      "BiLSTM": {
+        "metrics": {
+          "accuracy": 0.9825855357508707,
+          "precision": 0.9833748960931006,
+          "recall": 0.9813355454168395,
+          "f1": 0.9823541623417065,
+          "macro_precision": 0.9825965389556413,
+          "macro_recall": 0.982570606716517,
+          "macro_f1": 0.9825825412315206,
+          "weighted_precision": 0.9825871304182288,
+          "weighted_recall": 0.9825855357508707,
+          "weighted_f1": 0.9825853018040466
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.9818    0.9838    0.9828      4940\n    Positive     0.9834    0.9813    0.9824      4822\n\n    accuracy                         0.9826      9762\n   macro avg     0.9826    0.9826    0.9826      9762\nweighted avg     0.9826    0.9826    0.9826      9762\n",
+        "confusion_matrix": [
+          [
+            4860,
+            80
+          ],
+          [
+            90,
+            4732
+          ]
+        ],
+        "loss": 0.05062760421159593,
+        "checkpoint": "D:\\biyesheji\\project\\model\\results\\checkpoints\\BiLSTM\\bilstm.pt",
+        "time_usage_seconds": 1.6795680522918701
+      },
+      "BERT": {
+        "checkpoint": "D:\\biyesheji\\project\\model\\BERT\\bert-weibo-emotional-analysis\\Bert-EmotionalAnalysis\\saved\\1777188825.ckpt",
+        "loss": 0.26530606154497566,
+        "metrics": {
+          "accuracy": 0.8763573038311822,
+          "precision": 0.8827016726656786,
+          "recall": 0.8645790128577354,
+          "f1": 0.8735463593504452,
+          "macro_precision": 0.8765562342292472,
+          "macro_recall": 0.8762166319349406,
+          "macro_f1": 0.8762961779716452,
+          "weighted_precision": 0.8764819500932607,
+          "weighted_recall": 0.8763573038311822,
+          "weighted_f1": 0.8763294169183058
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.8704    0.8879    0.8790      4940\n    Positive     0.8827    0.8646    0.8735      4822\n\n    accuracy                         0.8764      9762\n   macro avg     0.8766    0.8762    0.8763      9762\nweighted avg     0.8765    0.8764    0.8763      9762\n",
+        "confusion_matrix": [
+          [
+            4386,
+            554
+          ],
+          [
+            653,
+            4169
+          ]
+        ],
+        "time_usage_seconds": 46.56833457946777
+      },
+      "ImprovedBert": {
+        "metrics": {
+          "accuracy": 0.9466297889776685,
+          "precision": 0.9288135593220339,
+          "recall": 0.9659892160929076,
+          "f1": 0.9470366981803395,
+          "macro_precision": 0.9471327118287018,
+          "macro_recall": 0.9468610048075874,
+          "macro_f1": 0.9466266385502708,
+          "weighted_precision": 0.9473541480093807,
+          "weighted_recall": 0.9466297889776685,
+          "weighted_f1": 0.9466216818778321
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.9655    0.9277    0.9462      4940\n    Positive     0.9288    0.9660    0.9470      4822\n\n    accuracy                         0.9466      9762\n   macro avg     0.9471    0.9469    0.9466      9762\nweighted avg     0.9474    0.9466    0.9466      9762\n",
+        "confusion_matrix": [
+          [
+            4583,
+            357
+          ],
+          [
+            164,
+            4658
+          ]
+        ],
+        "loss": 0.1248314380889235,
+        "checkpoint": "D:\\biyesheji\\project\\model\\results\\checkpoints\\ImprovedBert\\improvedbert.pt",
+        "time_usage_seconds": 245.97161555290222
+      }
+    },
+    "weibo_no_emoji": {
+      "SVM": {
+        "metrics": {
+          "accuracy": 0.5515263265724237,
+          "precision": 0.5246721493665258,
+          "recall": 0.9790543343011199,
+          "f1": 0.6832127351664254,
+          "macro_precision": 0.6962365982434724,
+          "macro_recall": 0.5566324303084547,
+          "macro_f1": 0.4578405891820907,
+          "weighted_precision": 0.6983104155931426,
+          "weighted_recall": 0.5515263265724237,
+          "weighted_f1": 0.45511636123431853
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.8678    0.1342    0.2325      4940\n    Positive     0.5247    0.9791    0.6832      4822\n\n    accuracy                         0.5515      9762\n   macro avg     0.6962    0.5566    0.4578      9762\nweighted avg     0.6983    0.5515    0.4551      9762\n",
+        "confusion_matrix": [
+          [
+            663,
+            4277
+          ],
+          [
+            101,
+            4721
+          ]
+        ],
+        "checkpoint": "D:\\biyesheji\\project\\model\\results\\checkpoints\\SVM\\svm.joblib",
+        "time_usage_seconds": 1.2868659496307373
+      },
+      "CNN": {
+        "metrics": {
+          "accuracy": 0.6184183568940791,
+          "precision": 0.5849728892331526,
+          "recall": 0.7830775611779345,
+          "f1": 0.6696816529218764,
+          "macro_precision": 0.634337064513764,
+          "macro_recall": 0.6203849344351211,
+          "macro_f1": 0.6090011271763498,
+          "weighted_precision": 0.6349337632110712,
+          "weighted_recall": 0.6184183568940791,
+          "weighted_f1": 0.6082676399772132
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.6837    0.4577    0.5483      4940\n    Positive     0.5850    0.7831    0.6697      4822\n\n    accuracy                         0.6184      9762\n   macro avg     0.6343    0.6204    0.6090      9762\nweighted avg     0.6349    0.6184    0.6083      9762\n",
+        "confusion_matrix": [
+          [
+            2261,
+            2679
+          ],
+          [
+            1046,
+            3776
+          ]
+        ],
+        "loss": 0.661708077052971,
+        "checkpoint": "D:\\biyesheji\\project\\model\\results\\checkpoints\\CNN\\cnn.pt",
+        "time_usage_seconds": 0.9655094146728516
+      },
+      "BiLSTM": {
+        "metrics": {
+          "accuracy": 0.547019053472649,
+          "precision": 0.523413720440178,
+          "recall": 0.927208627125674,
+          "f1": 0.6691110445974259,
+          "macro_precision": 0.6178544012036955,
+          "macro_recall": 0.5515597791498815,
+          "macro_f1": 0.4756269508701415,
+          "weighted_precision": 0.6189959705880528,
+          "weighted_recall": 0.547019053472649,
+          "weighted_f1": 0.4732881757154786
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.7123    0.1759    0.2821      4940\n    Positive     0.5234    0.9272    0.6691      4822\n\n    accuracy                         0.5470      9762\n   macro avg     0.6179    0.5516    0.4756      9762\nweighted avg     0.6190    0.5470    0.4733      9762\n",
+        "confusion_matrix": [
+          [
+            869,
+            4071
+          ],
+          [
+            351,
+            4471
+          ]
+        ],
+        "loss": 0.9489511057928011,
+        "checkpoint": "D:\\biyesheji\\project\\model\\results\\checkpoints\\BiLSTM\\bilstm.pt",
+        "time_usage_seconds": 5.149803161621094
+      },
+      "BERT": {
+        "checkpoint": "D:\\biyesheji\\project\\model\\BERT\\bert-weibo-emotional-analysis\\Bert-EmotionalAnalysis\\saved\\1777188825.ckpt",
+        "loss": 0.5676903356979419,
+        "metrics": {
+          "accuracy": 0.7102028272894899,
+          "precision": 0.7598435462842242,
+          "recall": 0.6043135628369971,
+          "f1": 0.6732124292480074,
+          "macro_precision": 0.7189634468387547,
+          "macro_recall": 0.7089381579367171,
+          "macro_f1": 0.7064414957503495,
+          "weighted_precision": 0.7184693009941976,
+          "weighted_recall": 0.7102028272894899,
+          "weighted_f1": 0.7068431583038505
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.6781    0.8136    0.7397      4940\n    Positive     0.7598    0.6043    0.6732      4822\n\n    accuracy                         0.7102      9762\n   macro avg     0.7190    0.7089    0.7064      9762\nweighted avg     0.7185    0.7102    0.7068      9762\n",
+        "confusion_matrix": [
+          [
+            4019,
+            921
+          ],
+          [
+            1908,
+            2914
+          ]
+        ],
+        "time_usage_seconds": 133.47953367233276
+      },
+      "ImprovedBert": {
+        "metrics": {
+          "accuracy": 0.7409342347879533,
+          "precision": 0.7066882999819722,
+          "recall": 0.8129406885109913,
+          "f1": 0.7560999132028161,
+          "macro_precision": 0.7463453362306065,
+          "macro_recall": 0.7417942308951717,
+          "macro_f1": 0.7399287113802174,
+          "weighted_precision": 0.7468246980701209,
+          "weighted_recall": 0.7409342347879533,
+          "weighted_f1": 0.7397332389549904
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.7860    0.6706    0.7238      4940\n    Positive     0.7067    0.8129    0.7561      4822\n\n    accuracy                         0.7409      9762\n   macro avg     0.7463    0.7418    0.7399      9762\nweighted avg     0.7468    0.7409    0.7397      9762\n",
+        "confusion_matrix": [
+          [
+            3313,
+            1627
+          ],
+          [
+            902,
+            3920
+          ]
+        ],
+        "loss": 0.5257081455654569,
+        "checkpoint": "D:\\biyesheji\\project\\model\\results\\checkpoints\\ImprovedBert\\improvedbert.pt",
+        "time_usage_seconds": 258.7068693637848
+      }
+    },
+    "weibo_normalized_punctuation": {
+      "SVM": {
+        "metrics": {
+          "accuracy": 0.9880147510755992,
+          "precision": 0.9865563598759048,
+          "recall": 0.9892160929075072,
+          "f1": 0.9878844361602982,
+          "macro_precision": 0.9880011350830711,
+          "macro_recall": 0.9880290990853325,
+          "macro_f1": 0.9880133643252084,
+          "weighted_precision": 0.9880185990734878,
+          "weighted_recall": 0.9880147510755992,
+          "weighted_f1": 0.9880149227685048
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.9894    0.9868    0.9881      4940\n    Positive     0.9866    0.9892    0.9879      4822\n\n    accuracy                         0.9880      9762\n   macro avg     0.9880    0.9880    0.9880      9762\nweighted avg     0.9880    0.9880    0.9880      9762\n",
+        "confusion_matrix": [
+          [
+            4875,
+            65
+          ],
+          [
+            52,
+            4770
+          ]
+        ],
+        "checkpoint": "D:\\biyesheji\\project\\model\\results\\checkpoints\\SVM\\svm.joblib",
+        "time_usage_seconds": 1.3859875202178955
+      },
+      "CNN": {
+        "metrics": {
+          "accuracy": 0.9816635935259168,
+          "precision": 0.9791537667698659,
+          "recall": 0.9838241393612609,
+          "f1": 0.981483397124237,
+          "macro_precision": 0.9816452177351465,
+          "macro_recall": 0.9816893976158532,
+          "macro_f1": 0.9816618568252817,
+          "weighted_precision": 0.9816753336144645,
+          "weighted_recall": 0.9816635935259168,
+          "weighted_f1": 0.981664013990281
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.9841    0.9796    0.9818      4940\n    Positive     0.9792    0.9838    0.9815      4822\n\n    accuracy                         0.9817      9762\n   macro avg     0.9816    0.9817    0.9817      9762\nweighted avg     0.9817    0.9817    0.9817      9762\n",
+        "confusion_matrix": [
+          [
+            4839,
+            101
+          ],
+          [
+            78,
+            4744
+          ]
+        ],
+        "loss": 0.05312932058624536,
+        "checkpoint": "D:\\biyesheji\\project\\model\\results\\checkpoints\\CNN\\cnn.pt",
+        "time_usage_seconds": 1.1880910396575928
+      },
+      "BiLSTM": {
+        "metrics": {
+          "accuracy": 0.9829952878508502,
+          "precision": 0.983790523690773,
+          "recall": 0.981750311074243,
+          "f1": 0.9827693585219016,
+          "macro_precision": 0.9830063729564976,
+          "macro_recall": 0.9829804186950162,
+          "macro_f1": 0.9829923637907789,
+          "weighted_precision": 0.9829968943879005,
+          "weighted_recall": 0.9829952878508502,
+          "weighted_f1": 0.9829950594086572
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.9822    0.9842    0.9832      4940\n    Positive     0.9838    0.9818    0.9828      4822\n\n    accuracy                         0.9830      9762\n   macro avg     0.9830    0.9830    0.9830      9762\nweighted avg     0.9830    0.9830    0.9830      9762\n",
+        "confusion_matrix": [
+          [
+            4862,
+            78
+          ],
+          [
+            88,
+            4734
+          ]
+        ],
+        "loss": 0.04985866401126826,
+        "checkpoint": "D:\\biyesheji\\project\\model\\results\\checkpoints\\BiLSTM\\bilstm.pt",
+        "time_usage_seconds": 9.227496862411499
+      },
+      "BERT": {
+        "checkpoint": "D:\\biyesheji\\project\\model\\BERT\\bert-weibo-emotional-analysis\\Bert-EmotionalAnalysis\\saved\\1777188825.ckpt",
+        "loss": 0.26256887363148973,
+        "metrics": {
+          "accuracy": 0.8778938742061053,
+          "precision": 0.8825885328836425,
+          "recall": 0.8683119037743675,
+          "f1": 0.8753920133807234,
+          "macro_precision": 0.87802204643385,
+          "macro_recall": 0.8777794336685603,
+          "macro_f1": 0.877844630912093,
+          "weighted_precision": 0.8779668481751862,
+          "weighted_recall": 0.8778938742061053,
+          "weighted_f1": 0.8778742773850188
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.8735    0.8872    0.8803      4940\n    Positive     0.8826    0.8683    0.8754      4822\n\n    accuracy                         0.8779      9762\n   macro avg     0.8780    0.8778    0.8778      9762\nweighted avg     0.8780    0.8779    0.8779      9762\n",
+        "confusion_matrix": [
+          [
+            4383,
+            557
+          ],
+          [
+            635,
+            4187
+          ]
+        ],
+        "time_usage_seconds": 137.92163395881653
+      },
+      "ImprovedBert": {
+        "metrics": {
+          "accuracy": 0.947039541077648,
+          "precision": 0.9290412597169623,
+          "recall": 0.9666113645790129,
+          "f1": 0.9474540095538164,
+          "macro_precision": 0.9475554033042135,
+          "macro_recall": 0.9472732936255388,
+          "macro_f1": 0.9470362458713841,
+          "weighted_precision": 0.9477791964760321,
+          "weighted_recall": 0.947039541077648,
+          "weighted_f1": 0.947031196074772
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.9661    0.9279    0.9466      4940\n    Positive     0.9290    0.9666    0.9475      4822\n\n    accuracy                         0.9470      9762\n   macro avg     0.9476    0.9473    0.9470      9762\nweighted avg     0.9478    0.9470    0.9470      9762\n",
+        "confusion_matrix": [
+          [
+            4584,
+            356
+          ],
+          [
+            161,
+            4661
+          ]
+        ],
+        "loss": 0.12410916743520038,
+        "checkpoint": "D:\\biyesheji\\project\\model\\results\\checkpoints\\ImprovedBert\\improvedbert.pt",
+        "time_usage_seconds": 268.3011553287506
+      }
+    },
+    "weibo_no_emotion_symbols": {
+      "SVM": {
+        "metrics": {
+          "accuracy": 0.5451751690227412,
+          "precision": 0.5210213515298261,
+          "recall": 0.981750311074243,
+          "f1": 0.6807592752372735,
+          "macro_precision": 0.6954219183684633,
+          "macro_recall": 0.5503893255776073,
+          "macro_f1": 0.4450804923194915,
+          "weighted_precision": 0.697530017824206,
+          "weighted_recall": 0.5451751690227412,
+          "weighted_f1": 0.44223168097096677
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.8698    0.1190    0.2094      4940\n    Positive     0.5210    0.9818    0.6808      4822\n\n    accuracy                         0.5452      9762\n   macro avg     0.6954    0.5504    0.4451      9762\nweighted avg     0.6975    0.5452    0.4422      9762\n",
+        "confusion_matrix": [
+          [
+            588,
+            4352
+          ],
+          [
+            88,
+            4734
+          ]
+        ],
+        "checkpoint": "D:\\biyesheji\\project\\model\\results\\checkpoints\\SVM\\svm.joblib",
+        "time_usage_seconds": 1.259627103805542
+      },
+      "CNN": {
+        "metrics": {
+          "accuracy": 0.610940381069453,
+          "precision": 0.5768999699609493,
+          "recall": 0.7965574450435504,
+          "f1": 0.6691637630662021,
+          "macro_precision": 0.6304280777639798,
+          "macro_recall": 0.6131572650318966,
+          "macro_f1": 0.5985053027165919,
+          "weighted_precision": 0.6310751087740963,
+          "weighted_recall": 0.610940381069453,
+          "weighted_f1": 0.5976512053675594
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.6840    0.4298    0.5278      4940\n    Positive     0.5769    0.7966    0.6692      4822\n\n    accuracy                         0.6109      9762\n   macro avg     0.6304    0.6132    0.5985      9762\nweighted avg     0.6311    0.6109    0.5977      9762\n",
+        "confusion_matrix": [
+          [
+            2123,
+            2817
+          ],
+          [
+            981,
+            3841
+          ]
+        ],
+        "loss": 0.6687665976487197,
+        "checkpoint": "D:\\biyesheji\\project\\model\\results\\checkpoints\\CNN\\cnn.pt",
+        "time_usage_seconds": 0.963329553604126
+      },
+      "BiLSTM": {
+        "metrics": {
+          "accuracy": 0.5454824830977258,
+          "precision": 0.5223395613322502,
+          "recall": 0.9334301119867275,
+          "f1": 0.6698415060644394,
+          "macro_precision": 0.6209951081770422,
+          "macro_recall": 0.550115865709963,
+          "macro_f1": 0.47033570783912193,
+          "weighted_precision": 0.6221876255431235,
+          "weighted_recall": 0.5454824830977258,
+          "weighted_f1": 0.4679241442055849
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.7197    0.1668    0.2708      4940\n    Positive     0.5223    0.9334    0.6698      4822\n\n    accuracy                         0.5455      9762\n   macro avg     0.6210    0.5501    0.4703      9762\nweighted avg     0.6222    0.5455    0.4679      9762\n",
+        "confusion_matrix": [
+          [
+            824,
+            4116
+          ],
+          [
+            321,
+            4501
+          ]
+        ],
+        "loss": 0.9385993906429836,
+        "checkpoint": "D:\\biyesheji\\project\\model\\results\\checkpoints\\BiLSTM\\bilstm.pt",
+        "time_usage_seconds": 9.69486403465271
+      },
+      "BERT": {
+        "checkpoint": "D:\\biyesheji\\project\\model\\BERT\\bert-weibo-emotional-analysis\\Bert-EmotionalAnalysis\\saved\\1777188825.ckpt",
+        "loss": 0.5702233163567333,
+        "metrics": {
+          "accuracy": 0.7084613808645769,
+          "precision": 0.7578288100208769,
+          "recall": 0.6022397345499793,
+          "f1": 0.6711347353824821,
+          "macro_precision": 0.7171943375568128,
+          "macro_recall": 0.7071927417689168,
+          "macro_f1": 0.7046566041217839,
+          "weighted_precision": 0.7167031607743133,
+          "weighted_recall": 0.7084613808645769,
+          "weighted_f1": 0.7050618059770632
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.6766    0.8121    0.7382      4940\n    Positive     0.7578    0.6022    0.6711      4822\n\n    accuracy                         0.7085      9762\n   macro avg     0.7172    0.7072    0.7047      9762\nweighted avg     0.7167    0.7085    0.7051      9762\n",
+        "confusion_matrix": [
+          [
+            4012,
+            928
+          ],
+          [
+            1918,
+            2904
+          ]
+        ],
+        "time_usage_seconds": 137.9638113975525
+      },
+      "ImprovedBert": {
+        "metrics": {
+          "accuracy": 0.7415488629379225,
+          "precision": 0.7082050353196885,
+          "recall": 0.8108668602239735,
+          "f1": 0.7560669051532437,
+          "macro_precision": 0.7465807067661872,
+          "macro_recall": 0.7423767499500434,
+          "macro_f1": 0.7406301196063572,
+          "weighted_precision": 0.7470445798691053,
+          "weighted_recall": 0.7415488629379225,
+          "weighted_f1": 0.7404435245751615
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.7850    0.6739    0.7252      4940\n    Positive     0.7082    0.8109    0.7561      4822\n\n    accuracy                         0.7415      9762\n   macro avg     0.7466    0.7424    0.7406      9762\nweighted avg     0.7470    0.7415    0.7404      9762\n",
+        "confusion_matrix": [
+          [
+            3329,
+            1611
+          ],
+          [
+            912,
+            3910
+          ]
+        ],
+        "loss": 0.5273763188739228,
+        "checkpoint": "D:\\biyesheji\\project\\model\\results\\checkpoints\\ImprovedBert\\improvedbert.pt",
+        "time_usage_seconds": 272.0995759963989
+      }
+    },
+    "weibo_weak_perturbation": {
+      "SVM": {
+        "metrics": {
+          "accuracy": 0.9770538824011473,
+          "precision": 0.9659505472233482,
+          "recall": 0.9883865615927001,
+          "f1": 0.977039770397704,
+          "macro_precision": 0.9771757707119226,
+          "macro_recall": 0.9771892322133541,
+          "macro_f1": 0.9770538737328405,
+          "weighted_precision": 0.9773114576993895,
+          "weighted_recall": 0.9770538824011473,
+          "weighted_f1": 0.9770540442095405
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.9884    0.9660    0.9771      4940\n    Positive     0.9660    0.9884    0.9770      4822\n\n    accuracy                         0.9771      9762\n   macro avg     0.9772    0.9772    0.9771      9762\nweighted avg     0.9773    0.9771    0.9771      9762\n",
+        "confusion_matrix": [
+          [
+            4772,
+            168
+          ],
+          [
+            56,
+            4766
+          ]
+        ],
+        "checkpoint": "D:\\biyesheji\\project\\model\\results\\checkpoints\\SVM\\svm.joblib",
+        "time_usage_seconds": 1.3616282939910889
+      },
+      "CNN": {
+        "metrics": {
+          "accuracy": 0.9725466093013727,
+          "precision": 0.9637474541751527,
+          "recall": 0.9813355454168395,
+          "f1": 0.9724619810933004,
+          "macro_precision": 0.9725992011189036,
+          "macro_recall": 0.972651578376436,
+          "macro_f1": 0.9725463500237743,
+          "weighted_precision": 0.972706198264915,
+          "weighted_recall": 0.9725466093013727,
+          "weighted_f1": 0.9725473698489941
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.9815    0.9640    0.9726      4940\n    Positive     0.9637    0.9813    0.9725      4822\n\n    accuracy                         0.9725      9762\n   macro avg     0.9726    0.9727    0.9725      9762\nweighted avg     0.9727    0.9725    0.9725      9762\n",
+        "confusion_matrix": [
+          [
+            4762,
+            178
+          ],
+          [
+            90,
+            4732
+          ]
+        ],
+        "loss": 0.07236667987346262,
+        "checkpoint": "D:\\biyesheji\\project\\model\\results\\checkpoints\\CNN\\cnn.pt",
+        "time_usage_seconds": 1.275214672088623
+      },
+      "BiLSTM": {
+        "metrics": {
+          "accuracy": 0.9764392542511781,
+          "precision": 0.9685714285714285,
+          "recall": 0.9842389050186644,
+          "f1": 0.9763423163958034,
+          "macro_precision": 0.9764700005876477,
+          "macro_recall": 0.9765324079749192,
+          "macro_f1": 0.9764388586671937,
+          "weighted_precision": 0.9765654760535271,
+          "weighted_recall": 0.9764392542511781,
+          "weighted_f1": 0.9764400256399477
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.9844    0.9688    0.9765      4940\n    Positive     0.9686    0.9842    0.9763      4822\n\n    accuracy                         0.9764      9762\n   macro avg     0.9765    0.9765    0.9764      9762\nweighted avg     0.9766    0.9764    0.9764      9762\n",
+        "confusion_matrix": [
+          [
+            4786,
+            154
+          ],
+          [
+            76,
+            4746
+          ]
+        ],
+        "loss": 0.06318937531406325,
+        "checkpoint": "D:\\biyesheji\\project\\model\\results\\checkpoints\\BiLSTM\\bilstm.pt",
+        "time_usage_seconds": 9.784225225448608
+      },
+      "BERT": {
+        "checkpoint": "D:\\biyesheji\\project\\model\\BERT\\bert-weibo-emotional-analysis\\Bert-EmotionalAnalysis\\saved\\1777188825.ckpt",
+        "loss": 0.26212834518451195,
+        "metrics": {
+          "accuracy": 0.8803523868059824,
+          "precision": 0.8888888888888888,
+          "recall": 0.8660306926586478,
+          "f1": 0.8773109243697479,
+          "macro_precision": 0.8806608741442865,
+          "macro_recall": 0.8801813382321579,
+          "macro_f1": 0.8802788128446101,
+          "weighted_precision": 0.8805614164778387,
+          "weighted_recall": 0.8803523868059824,
+          "weighted_f1": 0.880314687751395
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.8724    0.8943    0.8832      4940\n    Positive     0.8889    0.8660    0.8773      4822\n\n    accuracy                         0.8804      9762\n   macro avg     0.8807    0.8802    0.8803      9762\nweighted avg     0.8806    0.8804    0.8803      9762\n",
+        "confusion_matrix": [
+          [
+            4418,
+            522
+          ],
+          [
+            646,
+            4176
+          ]
+        ],
+        "time_usage_seconds": 138.40431666374207
+      },
+      "ImprovedBert": {
+        "metrics": {
+          "accuracy": 0.9421225158778939,
+          "precision": 0.9199053067666206,
+          "recall": 0.9670261302364164,
+          "f1": 0.9428773632595289,
+          "macro_precision": 0.9430125297949873,
+          "macro_recall": 0.9424199477093014,
+          "macro_f1": 0.9421124073642189,
+          "weighted_precision": 0.9432918426732241,
+          "weighted_recall": 0.9421225158778939,
+          "weighted_f1": 0.9421031608168263
+        },
+        "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.9661    0.9178    0.9413      4940\n    Positive     0.9199    0.9670    0.9429      4822\n\n    accuracy                         0.9421      9762\n   macro avg     0.9430    0.9424    0.9421      9762\nweighted avg     0.9433    0.9421    0.9421      9762\n",
+        "confusion_matrix": [
+          [
+            4534,
+            406
+          ],
+          [
+            159,
+            4663
+          ]
+        ],
+        "loss": 0.13688776376687622,
+        "checkpoint": "D:\\biyesheji\\project\\model\\results\\checkpoints\\ImprovedBert\\improvedbert.pt",
+        "time_usage_seconds": 273.10030364990234
+      }
+    }
+  },
+  "f1_summary": {
+    "weibo_original": {
+      "SVM": 0.9876773325049187,
+      "CNN": 0.9811750103434009,
+      "BiLSTM": 0.9823541623417065,
+      "BERT": 0.8735463593504452,
+      "ImprovedBert": 0.9470366981803395
+    },
+    "weibo_no_emoji": {
+      "SVM": 0.6832127351664254,
+      "CNN": 0.6696816529218764,
+      "BiLSTM": 0.6691110445974259,
+      "BERT": 0.6732124292480074,
+      "ImprovedBert": 0.7560999132028161
+    },
+    "weibo_normalized_punctuation": {
+      "SVM": 0.9878844361602982,
+      "CNN": 0.981483397124237,
+      "BiLSTM": 0.9827693585219016,
+      "BERT": 0.8753920133807234,
+      "ImprovedBert": 0.9474540095538164
+    },
+    "weibo_no_emotion_symbols": {
+      "SVM": 0.6807592752372735,
+      "CNN": 0.6691637630662021,
+      "BiLSTM": 0.6698415060644394,
+      "BERT": 0.6711347353824821,
+      "ImprovedBert": 0.7560669051532437
+    },
+    "weibo_weak_perturbation": {
+      "SVM": 0.977039770397704,
+      "CNN": 0.9724619810933004,
+      "BiLSTM": 0.9763423163958034,
+      "BERT": 0.8773109243697479,
+      "ImprovedBert": 0.9428773632595289
+    }
+  },
+  "warnings": []
+}

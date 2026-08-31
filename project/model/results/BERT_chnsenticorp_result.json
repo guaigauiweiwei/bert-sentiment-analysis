@@ -1,0 +1,31 @@
+{
+  "checkpoint": "D:\\biyesheji\\project\\model\\BERT\\bert-weibo-emotional-analysis\\Bert-EmotionalAnalysis\\saved\\1777289187.ckpt",
+  "loss": 0.27671039530209135,
+  "metrics": {
+    "accuracy": 0.8869778869778869,
+    "precision": 0.9436936936936937,
+    "recall": 0.8621399176954733,
+    "f1": 0.9010752688172043,
+    "macro_precision": 0.8813063063063062,
+    "macro_recall": 0.8929602027501757,
+    "macro_f1": 0.8846350556120406,
+    "weighted_precision": 0.8934158974699515,
+    "weighted_recall": 0.8869778869778869,
+    "weighted_f1": 0.8878261535069004
+  },
+  "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.8189    0.9238    0.8682       328\n    Positive     0.9437    0.8621    0.9011       486\n\n    accuracy                         0.8870       814\n   macro avg     0.8813    0.8930    0.8846       814\nweighted avg     0.8934    0.8870    0.8878       814\n",
+  "confusion_matrix": [
+    [
+      303,
+      25
+    ],
+    [
+      67,
+      419
+    ]
+  ],
+  "time_usage_seconds": 17.30837321281433,
+  "model": "BERT",
+  "dataset": "chnsenticorp",
+  "saved_at": "2026-04-27 20:01:25"
+}

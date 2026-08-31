@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>基于Bert的情感分析系统</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>情感分析系统</h1>
+        <p>ImprovedBert 中文文本情感分析</p>
+      </div>
+      <nav class="nav" id="nav">
+        <button class="nav-item active" data-view="overview">系统概览</button>
+        <button class="nav-item" data-view="analysis">文本分析</button>
+        <button class="nav-item" data-view="history">历史统计</button>
+        <button class="nav-item" data-view="experiments">实验展示</button>
+        <button class="nav-item" data-view="domains">分领域分析</button>
+      </nav>
+      <div class="sidebar-status" id="statusBox">模型状态检测中...</div>
+    </aside>
+
+    <main class="content">
+      <section class="view active" data-view="overview">
+        <div class="page-head">
+          <div>
+            <h2>系统概览</h2>
+            <p>展示系统基本信息、当前模型状态与会话概况。</p>
+          </div>
+        </div>
+        <div class="card-grid overview-grid">
+          <article class="card hero-card">
+            <h3>系统简介</h3>
+            <p>
+              本系统基于 ImprovedBert 模型实现中文文本情感分析，支持在线文本分析、
+              历史统计展示、实验结果浏览以及 ChnSentiCorp 分领域分析结果呈现。
+            </p>
+          </article>
+          <article class="card stat-card">
+            <span class="meta-label">当前模型</span>
+            <strong id="overviewModel">-</strong>
+          </article>
+          <article class="card stat-card">
+            <span class="meta-label">运行设备</span>
+            <strong id="overviewDevice">-</strong>
+          </article>
+          <article class="card stat-card">
+            <span class="meta-label">最大输入长度</span>
+            <strong id="overviewPad">-</strong>
+          </article>
+          <article class="card stat-card">
+            <span class="meta-label">当前会话分析数</span>
+            <strong id="overviewTotal">0</strong>
+          </article>
+          <article class="card stat-card">
+            <span class="meta-label">平均置信度</span>
+            <strong id="overviewAvgConfidence">0%</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" data-view="analysis">
+        <div class="page-head">
+          <div>
+            <h2>文本分析</h2>
+            <p>输入中文文本并实时获取情感分类结果、置信度和类别概率。</p>
+          </div>
+          <div class="page-meta" id="charCount">0 / 500</div>
+        </div>
+        <div class="analysis-layout">
+          <article class="card">
+            <div class="section-head">
+              <h3>输入文本</h3>
+              <span>支持 Ctrl + Enter 快速分析</span>
+            </div>
+            <textarea id="textInput" maxlength="500" placeholder="请输入一段中文评论，例如：这家酒店服务很好，房间也很干净。"></textarea>
+            <div class="actions">
+              <button id="analyzeBtn">开始分析</button>
+              <button class="ghost" id="clearBtn">清空</button>
+            </div>
+          </article>
+          <article class="card">
+            <div class="section-head">
+              <h3>分析结果</h3>
+              <span id="analysisElapsed">等待分析</span>
+            </div>
+            <div class="result-card" id="resultCard">
+              <div class="muted">分析结果会显示在这里</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" data-view="history">
+        <div class="page-head">
+          <div>
+            <h2>历史统计</h2>
+            <p>展示当前会话中的分析记录、情感分布和置信度变化情况。</p>
+          </div>
+          <div class="page-meta" id="totalCount">共 0 条</div>
+        </div>
+        <div class="card-grid history-grid">
+          <article class="card">
+            <div class="section-head">
+              <h3>正负情感分布</h3>
+              <span>当前会话</span>
+            </div>
+            <canvas id="sentimentChart" width="420" height="260"></canvas>
+          </article>
+          <article class="card">
+            <div class="section-head">
+              <h3>最近置信度变化</h3>
+              <span>按时间顺序</span>
+            </div>
+            <canvas id="confidenceChart" width="420" height="260"></canvas>
+          </article>
+          <article class="card card-span-2">
+            <div class="section-head">
+              <h3>最近分析记录</h3>
+              <span>保留最近 8 条</span>
+            </div>
+            <div id="historyList" class="history-list">
+              <div class="empty">暂无分析记录</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" data-view="experiments">
+        <div class="page-head">
+          <div>
+            <h2>实验展示</h2>
+            <p>展示模型对比实验和微博鲁棒性实验的关键结果。</p>
+          </div>
+        </div>
+        <div class="card-grid experiment-grid">
+          <article class="card card-span-2">
+            <div class="section-head">
+              <h3>模型对比结果</h3>
+              <span>Weibo / ChnSentiCorp</span>
+            </div>
+            <div class="table-wrap">
+              <table id="comparisonTable">
+                <thead>
+                  <tr>
+                    <th>模型</th>
+                    <th>数据集</th>
+                    <th>Accuracy</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>F1</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+          <article class="card card-span-2">
+            <div class="section-head">
+              <h3>微博鲁棒性实验</h3>
+              <span>删除表情等扰动后的 F1 变化</span>
+            </div>
+            <div class="table-wrap">
+              <table id="robustnessTable">
+                <thead>
+                  <tr>
+                    <th>测试集</th>
+                    <th>SVM</th>
+                    <th>CNN</th>
+                    <th>BiLSTM</th>
+                    <th>BERT</th>
+                    <th>ImprovedBert</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" data-view="domains">
+        <div class="page-head">
+          <div>
+            <h2>分领域分析</h2>
+            <p>展示 ImprovedBert 在酒店住宿、笔记本电脑和书籍阅读三个领域上的表现。</p>
+          </div>
+        </div>
+        <div class="card-grid domain-grid">
+          <article class="card card-span-2">
+            <div class="section-head">
+              <h3>分领域指标汇总</h3>
+              <span>ChnSentiCorp</span>
+            </div>
+            <div class="table-wrap">
+              <table id="domainTable">
+                <thead>
+                  <tr>
+                    <th>领域</th>
+                    <th>测试集样本数</th>
+                    <th>平均文本长度</th>
+                    <th>正样本占比</th>
+                    <th>Accuracy</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>F1</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+          <article class="card card-span-2">
+            <div class="section-head">
+              <h3>ImprovedBert 在三个子领域上的 F1 值对比</h3>
+              <span>对应论文图 4-10</span>
+            </div>
+            <canvas id="domainChart" width="880" height="320"></canvas>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

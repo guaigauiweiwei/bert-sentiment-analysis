@@ -1,0 +1,19 @@
+# coding: UTF-8
+import sys
+from pathlib import Path
+
+sys.path.append(str(Path(__file__).resolve().parents[2]))
+
+from common_ablation import train_variant
+
+
+VARIANT_CONFIG = {
+    "variant_id": "03_mlp_head",
+    "variant_name": "BERT + max_len=64 + MLP classifier",
+    "pad_size": 64,
+    "head_type": "mlp",
+}
+
+
+if __name__ == "__main__":
+    train_variant(VARIANT_CONFIG)

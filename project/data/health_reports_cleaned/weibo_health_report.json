@@ -1,0 +1,110 @@
+{
+  "dataset": "weibo",
+  "source_path": "project\\data\\cleaned_dataset\\weibo",
+  "splits": {
+    "train": {
+      "total": 78315,
+      "bad_line_count": 0,
+      "bad_line_examples": [],
+      "label_distribution": {
+        "0_negative": 38965,
+        "1_positive": 39350
+      },
+      "label_ratio": {
+        "0_negative": 0.497542,
+        "1_positive": 0.502458
+      },
+      "length_distribution": {
+        "min": 3,
+        "max": 257,
+        "mean": 65.3863,
+        "median": 53,
+        "p90": 139,
+        "p95": 151,
+        "p99": 169
+      },
+      "duplicate_text_count": 0,
+      "duplicate_unique_text_count": 0,
+      "duplicate_examples": [],
+      "conflict_text_count": 0,
+      "conflict_examples": []
+    },
+    "dev": {
+      "total": 9811,
+      "bad_line_count": 0,
+      "bad_line_examples": [],
+      "label_distribution": {
+        "0_negative": 4974,
+        "1_positive": 4837
+      },
+      "label_ratio": {
+        "0_negative": 0.506982,
+        "1_positive": 0.493018
+      },
+      "length_distribution": {
+        "min": 4,
+        "max": 256,
+        "mean": 65.384,
+        "median": 53,
+        "p90": 139,
+        "p95": 151,
+        "p99": 170
+      },
+      "duplicate_text_count": 0,
+      "duplicate_unique_text_count": 0,
+      "duplicate_examples": [],
+      "conflict_text_count": 0,
+      "conflict_examples": []
+    },
+    "test": {
+      "total": 9762,
+      "bad_line_count": 0,
+      "bad_line_examples": [],
+      "label_distribution": {
+        "0_negative": 4940,
+        "1_positive": 4822
+      },
+      "label_ratio": {
+        "0_negative": 0.506044,
+        "1_positive": 0.493956
+      },
+      "length_distribution": {
+        "min": 4,
+        "max": 260,
+        "mean": 64.9118,
+        "median": 53.0,
+        "p90": 139,
+        "p95": 151,
+        "p99": 170
+      },
+      "duplicate_text_count": 0,
+      "duplicate_unique_text_count": 0,
+      "duplicate_examples": [],
+      "conflict_text_count": 0,
+      "conflict_examples": []
+    }
+  },
+  "cross_split_overlap": [
+    {
+      "pair": "train-dev",
+      "overlap_unique_text_count": 0,
+      "same_label_overlap_count": 0,
+      "conflict_label_overlap_count": 0,
+      "examples": []
+    },
+    {
+      "pair": "train-test",
+      "overlap_unique_text_count": 0,
+      "same_label_overlap_count": 0,
+      "conflict_label_overlap_count": 0,
+      "examples": []
+    },
+    {
+      "pair": "dev-test",
+      "overlap_unique_text_count": 0,
+      "same_label_overlap_count": 0,
+      "conflict_label_overlap_count": 0,
+      "examples": []
+    }
+  ]
+}

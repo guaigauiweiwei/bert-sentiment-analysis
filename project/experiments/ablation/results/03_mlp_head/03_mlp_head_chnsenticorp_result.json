@@ -1,0 +1,49 @@
+{
+  "variant_id": "03_mlp_head",
+  "variant_name": "BERT + max_len=64 + MLP classifier",
+  "dataset": "chnsenticorp",
+  "checkpoint": "D:\\biyesheji\\project\\xiaorongshiyan\\results\\03_mlp_head\\03_mlp_head_chnsenticorp.pt",
+  "train_time_seconds": 2746.124929189682,
+  "best_dev_f1": 0.9294605809128631,
+  "config": {
+    "dataset": "chnsenticorp",
+    "epochs": 3,
+    "batch_size": 32,
+    "learning_rate": 2e-05,
+    "warmup": 0.05,
+    "weight_decay": 0.01,
+    "hidden_size": 768,
+    "classifier_hidden": 256,
+    "dropout": 0.3,
+    "seed": 1,
+    "variant_id": "03_mlp_head",
+    "variant_name": "BERT + max_len=64 + MLP classifier",
+    "pad_size": 64,
+    "head_type": "mlp"
+  },
+  "metrics": {
+    "accuracy": 0.918918918918919,
+    "precision": 0.9375,
+    "recall": 0.9259259259259259,
+    "f1": 0.9316770186335404,
+    "macro_precision": 0.9148577844311377,
+    "macro_recall": 0.9172312556458898,
+    "macro_f1": 0.9159895667185829,
+    "weighted_precision": 0.9192527107946271,
+    "weighted_recall": 0.918918918918919,
+    "weighted_f1": 0.9190345512426163
+  },
+  "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.8922    0.9085    0.9003       328\n    Positive     0.9375    0.9259    0.9317       486\n\n    accuracy                         0.9189       814\n   macro avg     0.9149    0.9172    0.9160       814\nweighted avg     0.9193    0.9189    0.9190       814\n",
+  "confusion_matrix": [
+    [
+      298,
+      30
+    ],
+    [
+      36,
+      450
+    ]
+  ],
+  "loss": 0.22801734148882902,
+  "saved_at": "2026-05-02 00:55:15"
+}

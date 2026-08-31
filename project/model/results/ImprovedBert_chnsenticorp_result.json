@@ -1,0 +1,41 @@
+{
+  "checkpoint": "D:\\biyesheji\\project\\model\\results\\checkpoints\\ImprovedBert\\improvedbert.pt",
+  "train_time_seconds": 5861.599776506424,
+  "config": {
+    "epochs": 4,
+    "batch_size": 64,
+    "pad_size": 64,
+    "learning_rate": 2e-05,
+    "hidden_size": 768,
+    "dropout": 0.3,
+    "classifier_hidden": 256,
+    "warmup": 0.05
+  },
+  "metrics": {
+    "accuracy": 0.9287469287469288,
+    "precision": 0.9421487603305785,
+    "recall": 0.9382716049382716,
+    "f1": 0.9402061855670103,
+    "macro_precision": 0.9256198347107438,
+    "macro_recall": 0.9264528756398676,
+    "macro_f1": 0.9260301444552377,
+    "weighted_precision": 0.9288281519686479,
+    "weighted_recall": 0.9287469287469288,
+    "weighted_f1": 0.928781759314771
+  },
+  "classification_report": "              precision    recall  f1-score   support\n\n    Negative     0.9091    0.9146    0.9119       328\n    Positive     0.9421    0.9383    0.9402       486\n\n    accuracy                         0.9287       814\n   macro avg     0.9256    0.9265    0.9260       814\nweighted avg     0.9288    0.9287    0.9288       814\n",
+  "confusion_matrix": [
+    [
+      300,
+      28
+    ],
+    [
+      30,
+      456
+    ]
+  ],
+  "loss": 0.20006359139314064,
+  "model": "ImprovedBert",
+  "dataset": "chnsenticorp",
+  "saved_at": "2026-04-27 21:46:47"
+}

@@ -1,0 +1,91 @@
+# ============================================================
+# 基于BERT的中文文本情感分析系统 .gitignore
+# 前端展示 + BERT 大模型训练/推理项目
+# ============================================================
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+ENV/
+envs/
+
+# ---------- 模型权重与检查点(体积巨大,一律不入库) ----------
+# PyTorch / 通用模型权重
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.model
+*.pb
+*.h5
+
+# 训练产生的检查点目录(约 2GB,可由训练脚本重新生成)
+project/model/results/checkpoints/
+
+# 预训练 BERT 权重目录(约 1.6GB,需自行下载后放入该目录)
+project/model/BERT/bert-weibo-emotional-analysis/Bert-EmotionalAnalysis/
+
+# ---------- 运行日志 ----------
+*.log
+logs/
+
+# ---------- 数据(如需减小仓库体积可取消注释;当前清洗后数据约 40MB) ----------
+# project/data/
+# project/experiments/domain/output/
+
+# ---------- IDE / 编辑器 ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Claude Code 本地配置(含个人权限设置)
+.claude/
+
+# ---------- 第三方/嵌套仓库(自带 .git 的克隆目录) ----------
+thesis-creator/
+# BERT 遗留项目(gitee 克隆),仅忽略其 .git 元数据,代码本身正常入库
+project/model/BERT/bert-weibo-emotional-analysis/.git/
+
+# ---------- Jupyter ----------
+.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# ---------- 论文参考文献 PDF(知网下载物,约 99MB,不入库) ----------
+lunwen/参考文献/
+
+# ---------- 论文/Office 文档临时文件 ----------
+~$*.docx
+~$*.doc
+~$*.xlsx
+*.tmp
+
+# ---------- 环境变量与密钥 ----------
+.env
+.env.local
+*.key
+secrets/
+
+# ---------- 操作系统 ----------
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
